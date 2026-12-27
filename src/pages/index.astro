@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import MarqueeManifesto from '../components/MarqueeManifesto.astro';
+import AppShowcase from '../components/AppShowcase.astro';
+import HistoryTimeline from '../components/HistoryTimeline.astro';
+import VisitSchedulePix from '../components/VisitSchedulePix.astro';
+import FaqFooter from '../components/FaqFooter.astro';
+---
+
+<Layout path="/">
+  <Navbar />
+  <main>
+    <HeroSection />
+    <MarqueeManifesto />
+    <AppShowcase />
+    <HistoryTimeline />
+    <VisitSchedulePix />
+    <FaqFooter />
+  </main>
+</Layout>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) Hero Split-Text Reveal (easing orgânico power3.out — nunca linear)
+  if (!reducedMotion) {
+    gsap.from('.hero-line > span', {
+      yPercent: 112,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.13,
+      ease: 'power3.out',
+      delay: 0.1,
+    });
+    gsap.from('.hero-top-row, .hero-sub, .hero-actions, .hero-meta > div', {
+      y: 20,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.06,
+      ease: 'power2.out',
+      delay: 0.32,
+    });
+  }
+
+  // 2) Manifesto palavra por palavra no scroll
+  const mEl = document.getElementById('manifestoText');
+  if (mEl) {
+    const goldWords = new Set(['coração', 'ardente', 'Campo', 'Grande', 'Escrituras', 'amor', 'prático.']);
+    const words = (mEl.textContent || '').trim().split(/\s+/);
+    mEl.innerHTML = words
+      .map((w) => `<span class="word ${goldWords.has(w) ? 'gold-word' : ''}">${w}</span>`)
+      .join(' ');
+    const wordSpans = mEl.querySelectorAll('.word');
+
+    if (reducedMotion) {
+      wordSpans.forEach((el) => {
+        (el as HTMLElement).style.opacity = '1';
+        el.classList.add('lit');
+      });
+    } else {
+      gsap.to(wordSpans, {
+        opacity: 1,
+        stagger: 0.05,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.manifesto',
+          start: 'top 76%',
+          end: 'bottom 58%',
+          scrub: 0.55,
+          onUpdate: (self) => {
+            const litCount = Math.floor(self.progress * wordSpans.length);
+            wordSpans.forEach((el, idx) => el.classList.toggle('lit', idx <= litCount));
+          },
+        },
+      });
+    }
+  }
+
+  // 3) Sticky Phone Showcase (Zero Fricção no scroll + clique)
+  const badges = [
+    'CANTINA • FICHA #74 + PIX EXATO',
+    'REFÚGIO SILENCIOSO • 100% ANÔNIMO',
+    'PIX DISCRIMINADO • TAXA ZERO',
+    'FACE A FACE • SÍTIO PENIEL',
+    'COMUNIDADE • RIFAS & BATISMO',
+  ];
+  const steps = document.querySelectorAll('.feature-step');
+  const imgs = document.querySelectorAll('.phone-screen img');
+  const badgeEl = document.getElementById('phoneBadge');
+
+  function activateStep(idx: number) {
+    steps.forEach((s, i) => s.classList.toggle('active', i === idx));
+    imgs.forEach((im, i) => im.classList.toggle('active', i === idx));
+    if (badgeEl) badgeEl.textContent = badges[idx] || badges[0];
+  }
+
+  steps.forEach((step, idx) => {
+    step.addEventListener('click', () => activateStep(idx));
+    if (!reducedMotion && window.innerWidth > 960) {
+      ScrollTrigger.create({
+        trigger: step,
+        start: 'top 58%',
+        end: 'bottom 42%',
+        onEnter: () => activateStep(idx),
+        onEnterBack: () => activateStep(idx),
+      });
+    }
+  });
+
+  // 4) Linha do Tempo dourada preenchendo no scroll
+  const tlFill = document.getElementById('timelineFill');
+  if (tlFill) {
+    if (reducedMotion) {
+      tlFill.style.height = '100%';
+    } else {
+      gsap.to(tlFill, {
+        height: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.timeline',
+          start: 'top 72%',
+          end: 'bottom 68%',
+          scrub: 0.5,
+        },
+      });
+    }
+  }
+</script>

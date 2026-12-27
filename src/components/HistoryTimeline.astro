@@ -1,0 +1,157 @@
+---
+import { CHURCH } from '../data/church';
+---
+
+<section class="timeline-sec" id="historia">
+  <div class="container timeline-wrap">
+    <span class="section-kicker" style="text-align:center">03 / NOSSA CAMINHADA</span>
+    <h2 class="serif">
+      De uma sala de estar aos <em class="accent">18 anos de fé.</em>
+    </h2>
+
+    <div class="timeline">
+      <div class="timeline-rail" aria-hidden="true"></div>
+      <div class="timeline-fill" id="timelineFill" aria-hidden="true"></div>
+
+      {CHURCH.timeline.map((item, idx) => {
+        const isLeft = idx % 2 === 0;
+        return (
+          <div class={`tl-item ${isLeft ? 'left' : 'right'}`}>
+            <div class="tl-slot tl-slot-left">
+              {isLeft && (
+                <article class={`tl-card ${item.highlight ? 'highlight' : ''}`}>
+                  <div class="tl-year mono">{item.ano}</div>
+                  <h3 class="tl-title serif">{item.titulo}</h3>
+                  <p class="tl-desc">{item.desc}</p>
+                </article>
+              )}
+            </div>
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-slot tl-slot-right">
+              {!isLeft && (
+                <article class={`tl-card ${item.highlight ? 'highlight' : ''}`}>
+                  <div class="tl-year mono">{item.ano}</div>
+                  <h3 class="tl-title serif">{item.titulo}</h3>
+                  <p class="tl-desc">{item.desc}</p>
+                </article>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline-sec {
+    background: var(--parchment);
+    padding: clamp(72px, 9vw, 120px) 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-wrap {
+    max-width: 980px;
+  }
+  .timeline-wrap h2 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.08;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 52px;
+  }
+  .timeline-wrap h2 .accent {
+    color: var(--crimson);
+    font-style: italic;
+  }
+  .timeline {
+    position: relative;
+    padding: 8px 0;
+  }
+  .timeline-rail {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #d8cebf;
+    transform: translateX(-50%);
+  }
+  .timeline-fill {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 3px;
+    height: 0%;
+    background: linear-gradient(180deg, var(--gold), var(--crimson));
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    align-items: center;
+    margin-bottom: 38px;
+  }
+  .tl-item:last-child {
+    margin-bottom: 0;
+  }
+  .tl-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px 26px;
+  }
+  .tl-card.highlight {
+    border-color: var(--gold);
+    background: #fffbf4;
+  }
+  .tl-year {
+    font-size: 11px;
+    color: var(--crimson);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+  .tl-title {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .tl-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .tl-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--alabaster);
+    border: 3px solid var(--crimson);
+    margin: 0 auto;
+    z-index: 2;
+  }
+  @media (max-width: 780px) {
+    .timeline-rail,
+    .timeline-fill {
+      left: 12px;
+    }
+    .tl-item {
+      grid-template-columns: 28px 1fr;
+      margin-bottom: 24px;
+    }
+    .tl-slot:empty {
+      display: none;
+    }
+    .tl-dot {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .tl-slot {
+      grid-column: 2;
+      grid-row: 1;
+      padding-left: 12px;
+    }
+  }
+</style>

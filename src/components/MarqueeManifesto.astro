@@ -1,0 +1,101 @@
+---
+const marqueeItems = [
+  'DOMINGO DE CELEBRAÇÃO',
+  'QUARTA PROFÉTICA',
+  'RCA NOS LARES',
+  'ESCOLA BÍBLICA DOMINICAL',
+  'JARDIM DE ORAÇÃO',
+  'SOPÃO SOLIDÁRIO',
+  'CAFÉ SOCIAL',
+  'MISSÕES PIAUÍ & PORTUGAL',
+];
+---
+
+<div class="marquee-wrap mono" aria-hidden="true">
+  <div class="marquee-track">
+    {[...marqueeItems, ...marqueeItems].map((item) => (
+      <>
+        <span>{item}</span>
+        <span class="star">✦</span>
+      </>
+    ))}
+  </div>
+</div>
+
+<section class="manifesto" id="manifesto">
+  <div class="container manifesto-inner">
+    <span class="section-kicker">01 / NOSSO CHAMADO</span>
+    <p class="manifesto-text serif" id="manifestoText">
+      Não somos apenas um templo de portas abertas. Somos uma família de coração ardente em Campo Grande — acolhendo vidas cansadas, pregando as Escrituras sem reservas e servindo nossa cidade com amor prático.
+    </p>
+    <div class="manifesto-verse mono">
+      “Não ardia o nosso coração dentro de nós, enquanto Ele nos falava pelo caminho e nos abria as Escrituras?” — Lucas 24:32
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee-wrap {
+    background: var(--crimson);
+    color: #faf8f5;
+    padding: 14px 0;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 32px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    animation: marqueeScroll 32s linear infinite;
+  }
+  .marquee-track .star {
+    color: var(--gold-soft);
+  }
+  @keyframes marqueeScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .manifesto {
+    background: var(--charcoal);
+    color: #faf8f5;
+    padding: clamp(72px, 10vw, 128px) 0;
+  }
+  .manifesto-inner {
+    max-width: 980px;
+  }
+  .manifesto-text {
+    font-size: clamp(28px, 4.3vw, 56px);
+    line-height: 1.18;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .manifesto-text :global(.word) {
+    display: inline-block;
+    margin-right: 0.24em;
+    opacity: 0.18;
+    transition: color 0.25s;
+  }
+  .manifesto-text :global(.word.lit) {
+    color: #faf8f5;
+  }
+  .manifesto-text :global(.word.gold-word.lit) {
+    color: var(--gold-soft);
+    font-style: italic;
+  }
+  .manifesto-verse {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-dark);
+    font-size: 12px;
+    color: #bfb6aa;
+    line-height: 1.6;
+  }
+</style>

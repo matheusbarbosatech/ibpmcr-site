@@ -1,0 +1,185 @@
+---
+import { APP_URL, CHURCH } from '../data/church';
+---
+
+<header class="site-header" transition:persist>
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/images/icon.png" alt="Brasão IBPM Carvalho Ramos" width="38" height="38" />
+      <div>
+        <div class="brand-name">{CHURCH.nomeCurto}</div>
+        <div class="brand-place">Campo Grande, Rio de Janeiro</div>
+      </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <a href="/#manifesto">Quem Somos</a>
+      <a href="/#aplicativo">O Aplicativo</a>
+      <a href="/#historia">Nossa História</a>
+      <a href="/#visite">Horários &amp; PIX</a>
+      <a href="/#duvidas">Primeira Visita</a>
+      <a class="btn btn-primary nav-cta" href={`${APP_URL}/inicio`}>Abrir WebApp →</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mobileDrawer"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <a href="/#manifesto">Quem Somos</a>
+    <a href="/#aplicativo">O Aplicativo v2.0</a>
+    <a href="/#historia">Nossa História</a>
+    <a href="/#visite">Horários, Endereço &amp; PIX</a>
+    <a href="/#duvidas">Primeira Visita</a>
+    <a href="/privacidade">Privacidade (LGPD)</a>
+    <a class="btn btn-primary" href={`${APP_URL}/inicio`} style="width:100%;margin-top:8px">
+      Abrir WebApp da Igreja →
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: rgba(20, 17, 15, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 13px clamp(18px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #faf8f5;
+    text-decoration: none;
+    min-width: 0;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .brand-place {
+    font-size: 11px;
+    color: #bdb5ac;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .desktop-nav a:not(.btn) {
+    color: #e4ddd3;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .desktop-nav a:not(.btn):hover {
+    color: var(--gold-soft);
+  }
+  .nav-cta {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+  .menu-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--border-dark);
+    background: rgba(255, 255, 255, 0.06);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    width: 18px;
+    height: 1.8px;
+    background: #faf8f5;
+    border-radius: 2px;
+  }
+  .mobile-drawer {
+    background: #14110f;
+    border-top: 1px solid var(--border-dark);
+    padding: 18px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+  .mobile-drawer a:not(.btn) {
+    color: #efe9e1;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 4px 0;
+  }
+  @media (max-width: 900px) {
+    .desktop-nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const drawer = document.getElementById('mobileDrawer');
+  if (toggle && drawer) {
+    toggle.addEventListener('click', () => {
+      const open = drawer.hasAttribute('hidden');
+      if (open) {
+        drawer.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.setAttribute('hidden', '');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

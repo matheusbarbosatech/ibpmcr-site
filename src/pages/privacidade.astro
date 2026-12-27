@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import { APP_URL, CHURCH } from '../data/church';
+---
+
+<Layout
+  title="Política de Privacidade e LGPD — IBPM Carvalho Ramos"
+  description="Política de Privacidade, Termos de Uso e Direitos LGPD do Ecossistema Digital (Site, WebApp e Aplicativo) da Igreja Batista Pentecostal Mundial em Carvalho Ramos."
+  path="/privacidade"
+>
+  <Navbar />
+  <main class="priv-page">
+    <div class="container priv-wrap">
+      <a class="back-link mono" href="/">← VOLTAR PARA O SITE OFICIAL</a>
+      <span class="section-kicker" style="margin-top:20px">LGPD • LEI Nº 13.709/2018</span>
+      <h1 class="serif">Política de Privacidade &amp; Termos de Uso</h1>
+      <p class="lead">
+        Última atualização: Dezembro de 2026 · Controladora: <strong>{CHURCH.nomeCompleto}</strong> (CNPJ {CHURCH.cnpj}), {CHURCH.endereco}, {CHURCH.cidadeUf}.
+      </p>
+
+      <section class="priv-card">
+        <h2 class="serif">1. Dados Coletados e Finalidade Pastoral</h2>
+        <p>
+          Coletamos apenas os dados estritamente necessários para a vida comunitária da igreja: nome, e-mail, telefone/WhatsApp (opcional), datas de nascimento e aniversário de casamento (opcional), inscrições em eventos/RCAs, pedidos da Cantina Digital e pedidos de oração enviados voluntariamente pelo usuário.
+        </p>
+        <p>
+          Os botões do <strong>Refúgio Silencioso</strong> funcionam de modo <strong>100% anônimo</strong>. Pedidos marcados como sigilosos e solicitações de Gabinete Pastoral são visíveis exclusivamente à liderança pastoral autenticada.
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2 class="serif">2. Dízimos, Ofertas e Cantina Digital (PIX)</h2>
+        <p>
+          O aplicativo não armazena dados bancários nem números de cartão de crédito. Todas as contribuições voluntárias e pagamentos da Cantina são realizados externamente via PIX padrão BACEN diretamente para a conta institucional da igreja ({CHURCH.pix.banco}, chave telefone {CHURCH.pix.chaveExibicao}), sem cobrança de taxas intermediárias.
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2 class="serif">3. Segurança, Armazenamento e Compartilhamento</h2>
+        <p>
+          Todos os dados trafegam criptografados via HTTPS/TLS e ficam protegidos em banco PostgreSQL (Supabase) com políticas de Row Level Security (RLS). <strong>Nunca vendemos, alugamos ou compartilhamos seus dados com terceiros para fins publicitários.</strong>
+        </p>
+      </section>
+
+      <section class="priv-card">
+        <h2 class="serif">4. Exclusão de Conta e Direitos do Titular (LGPD)</h2>
+        <p>
+          Você pode editar seus dados ou excluir permanentemente sua conta e informações associadas a qualquer momento diretamente dentro do aplicativo em <strong>Perfil → Excluir Minha Conta e Dados</strong>, ou solicitar atendimento à secretaria pelo WhatsApp oficial ({CHURCH.pix.chaveExibicao}).
+        </p>
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href={`${APP_URL}/perfil`}>Gerenciar Minha Conta no App</a>
+          <a class="btn btn-outline-dark" href="/">Voltar à Página Inicial</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .priv-page {
+    padding: 120px 0 88px;
+    background: var(--alabaster);
+    min-height: 100vh;
+  }
+  .priv-wrap {
+    max-width: 820px;
+  }
+  .back-link {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(34px, 4.5vw, 52px);
+    line-height: 1.08;
+    margin-bottom: 14px;
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+  .priv-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+    margin-bottom: 18px;
+  }
+  .priv-card h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+  .priv-card p {
+    font-size: 15px;
+    color: #463f39;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .priv-card p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design System Vivo — IBPM Carvalho Ramos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --charcoal:#14110F; --alabaster:#FAF8F5; --parchment:#F1ECE3; --crimson:#A91D1D; --gold:#C88A2B; --border:#E5DDD1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--alabaster); color:#1B1714; padding:48px 24px; max-width:1080px; margin:0 auto; }
+    .serif { font-family:'Cormorant Garamond',serif; }
+    .mono { font-family:'JetBrains Mono',monospace; font-size:12px; }
+    h1 { font-size:48px; margin-bottom:8px; }
+    h2 { font-size:28px; margin:36px 0 16px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    .swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; }
+    .swatch { border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#fff; }
+    .swatch-color { height:84px; }
+    .swatch-info { padding:12px; }
+    .rules { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .box { background:#fff; border:1px solid var(--border); border-radius:12px; padding:20px; }
+    ul { padding-left:18px; line-height:1.75; font-size:14px; color:#554D46; }
+  </style>
+</head>
+<body>
+  <div class="mono" style="color:var(--crimson);letter-spacing:.14em">DESIGN SYSTEM VIVO • IBPM CARVALHO RAMOS V3</div>
+  <h1 class="serif">Uma igreja de <em style="color:var(--crimson)">coração ardente</em></h1>
+  <p style="color:#675E56;max-width:680px">Fonte única de verdade visual para o Site Institucional (Astro), WebApp PWA e Aplicativo Nativo Android/iOS (Expo).</p>
+
+  <h2 class="serif">1. Paleta Oficial (Zero Azul Genérico / Zero Neon SaaS)</h2>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-color" style="background:#14110F"></div><div class="swatch-info"><strong>Warm Charcoal</strong><div class="mono">#14110F</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FAF8F5"></div><div class="swatch-info"><strong>Alabaster</strong><div class="mono">#FAF8F5</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F1ECE3"></div><div class="swatch-info"><strong>Parchment</strong><div class="mono">#F1ECE3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#A91D1D"></div><div class="swatch-info"><strong>Crimson Heart</strong><div class="mono">#A91D1D</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#C88A2B"></div><div class="swatch-info"><strong>Flame Gold</strong><div class="mono">#C88A2B</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#15803D"></div><div class="swatch-info"><strong>Success Check</strong><div class="mono">#15803D</div></div></div>
+  </div>
+
+  <h2 class="serif">2. Escala Tipográfica &amp; Regras Negativas</h2>
+  <div class="rules">
+    <div class="box">
+      <h3 class="serif" style="font-size:22px;margin-bottom:10px">Fontes Oficiais</h3>
+      <ul>
+        <li><strong>Display / Títulos:</strong> Cormorant Garamond (600–700 + itálico dourado/carmesim)</li>
+        <li><strong>UI / Corpo:</strong> Plus Jakarta Sans (400–700)</li>
+        <li><strong>Datas / Horários / Metadados:</strong> JetBrains Mono (500–600)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 class="serif" style="font-size:22px;margin-bottom:10px">Regras Negativas (Anti-"Cara de IA")</h3>
+      <ul>
+        <li>PROIBIDO gradientes roxos/azuis neon ("Lovable Purple")</li>
+        <li>PROIBIDO fotos falsas de igrejas de banco de imagem</li>
+        <li>PROIBIDO animações lineares ou 3D pesado no 4G</li>
+        <li>SEMPRE respeitar <code>prefers-reduced-motion</code> e contraste WCAG ≥ 4.5:1</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

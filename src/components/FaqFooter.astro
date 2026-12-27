@@ -1,0 +1,175 @@
+---
+import { APP_URL, CHURCH } from '../data/church';
+---
+
+<section class="faq-sec" id="duvidas">
+  <div class="container faq-wrap">
+    <span class="section-kicker">06 / PRIMEIRA VISITA</span>
+    <h2 class="serif">Dúvidas antes de <em class="accent">nos visitar.</em></h2>
+
+    <div class="faq-list">
+      {CHURCH.faqs.map((item, idx) => (
+        <div class={`faq-item ${idx === 0 ? 'open' : ''}`}>
+          <button
+            class="faq-q"
+            type="button"
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{item.q}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" transition:persist>
+  <div class="container footer-top">
+    <div>
+      <div class="footer-brand">{CHURCH.nomeCompleto}</div>
+      <div class="footer-meta mono">
+        CNPJ {CHURCH.cnpj} · {CHURCH.endereco} · {CHURCH.cidadeUf}
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href={`${APP_URL}/inicio`}>WebApp</a>
+      <a href={`${APP_URL}/cantina`}>Cantina</a>
+      <a href={`${APP_URL}/face-a-face`}>Face a Face</a>
+      <a href={`${APP_URL}/admin`}>Admin</a>
+      <a href="/privacidade">Privacidade</a>
+      <a href={CHURCH.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href={CHURCH.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-giant serif" aria-hidden="true">IBPM CARVALHO RAMOS</div>
+</footer>
+
+<style>
+  .faq-sec {
+    padding: clamp(68px, 8vw, 108px) 0;
+    background: var(--alabaster);
+  }
+  .faq-wrap {
+    max-width: 840px;
+  }
+  .faq-sec h2 {
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 600;
+    margin-bottom: 28px;
+    line-height: 1.1;
+  }
+  .faq-sec h2 .accent {
+    color: var(--crimson);
+    font-style: italic;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .faq-plus {
+    font-size: 24px;
+    color: var(--crimson);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-plus {
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, margin-top 0.35s ease;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .faq-item.open .faq-a {
+    max-height: 220px;
+    margin-top: 12px;
+  }
+
+  .site-footer {
+    background: var(--charcoal);
+    color: #faf8f5;
+    padding-top: 64px;
+    overflow: hidden;
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid var(--border-dark);
+    margin-bottom: 36px;
+  }
+  .footer-brand {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: #b4aba0;
+    line-height: 1.6;
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .footer-links a {
+    color: #e4ddd3;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover {
+    color: var(--gold-soft);
+  }
+  .footer-giant {
+    font-size: clamp(44px, 10.6vw, 170px);
+    line-height: 0.82;
+    text-align: center;
+    color: rgba(250, 248, 245, 0.085);
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    transform: translateY(18%);
+    user-select: none;
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      if (!item) return;
+      const willOpen = !item.classList.contains('open');
+      item.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+</script>

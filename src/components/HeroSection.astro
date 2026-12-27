@@ -1,0 +1,281 @@
+---
+import { APP_URL, CHURCH } from '../data/church';
+
+const moments = [
+  'Adoração',
+  'Louvor',
+  'Família',
+  'Celebração',
+  'Unção',
+  'Clamor',
+  'Palavra',
+];
+---
+
+<section class="hero">
+  <video
+    id="heroVideo"
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+    poster="/images/hero-poster.webp"
+  >
+    <source src="/videos/hero_ibpmcr.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-top-row">
+      <div class="hero-kicker mono">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>DOMINGO 18H (LIBRAS) · QUARTA 19H30 · PRESENCIAL &amp; YOUTUBE</span>
+      </div>
+
+      <div class="moment-pill mono" aria-label="Momentos reais dos cultos da IBPMCR">
+        <span class="moment-label" id="momentLabel">01 / 07 · ADORAÇÃO</span>
+        <div class="moment-dots">
+          {moments.map((m, i) => (
+            <span class={`m-dot ${i === 0 ? 'active' : ''}`} data-moment-idx={i} title={m}></span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <h1 class="serif">
+      <span class="hero-line"><span>Uma igreja de</span></span>
+      <span class="hero-line"><span><em>coração ardente</em> em</span></span>
+      <span class="hero-line"><span>Campo Grande.</span></span>
+    </h1>
+
+    <p class="hero-sub">
+      Desde 2009 reunindo famílias em volta da Palavra, da oração e do serviço ao próximo — agora também na palma da sua mão com o Ecossistema Digital v2.0.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={`${APP_URL}/inicio`}>Abrir WebApp da Igreja →</a>
+      <a class="btn btn-ghost-light" href="#visite">Planejar Minha Visita</a>
+      <a class="btn btn-ghost-light" href={CHURCH.youtubeUrl} target="_blank" rel="noopener noreferrer">
+        ▶ Assistir no YouTube
+      </a>
+    </div>
+
+    <div class="hero-meta">
+      <div>
+        <div class="meta-lbl mono">DOMINGO</div>
+        <div class="meta-val">09h EBD · 18h Celebração</div>
+      </div>
+      <div>
+        <div class="meta-lbl mono">QUARTA-FEIRA</div>
+        <div class="meta-val">08h Jardim · 19h30 Profética</div>
+      </div>
+      <div>
+        <div class="meta-lbl mono">SEGUNDA-FEIRA</div>
+        <div class="meta-val">19h30 RCA nos Lares</div>
+      </div>
+      <div>
+        <div class="meta-lbl mono">ENDEREÇO</div>
+        <div class="meta-val">Rua Punta Del Este, 18 · RJ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    background: var(--charcoal);
+    color: #faf8f5;
+    display: flex;
+    align-items: flex-end;
+    padding: 112px 0 48px;
+    overflow: hidden;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+    filter: saturate(0.92) contrast(1.06);
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 18% 72%, rgba(200, 138, 43, 0.25), transparent 52%),
+      radial-gradient(circle at 82% 24%, rgba(169, 29, 29, 0.22), transparent 48%),
+      linear-gradient(180deg, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.38) 42%, rgba(20, 17, 15, 0.94) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    border: 1px solid rgba(200, 138, 43, 0.36);
+    background: rgba(20, 17, 15, 0.65);
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e11d48;
+    box-shadow: 0 0 12px #e11d48;
+    flex-shrink: 0;
+    animation: pulseDot 1.8s infinite;
+  }
+  @keyframes pulseDot {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.35);
+      opacity: 0.6;
+    }
+  }
+  .moment-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(20, 17, 15, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #e4ddd3;
+  }
+  .moment-dots {
+    display: flex;
+    gap: 5px;
+  }
+  .m-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.25);
+    transition: width 0.3s, background 0.3s;
+  }
+  .m-dot.active {
+    width: 18px;
+    background: var(--gold-soft);
+  }
+  .hero h1 {
+    font-size: clamp(42px, 6.8vw, 94px);
+    line-height: 0.98;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    max-width: 920px;
+    margin-bottom: 22px;
+  }
+  .hero h1 em {
+    color: var(--gold-soft);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero-line {
+    overflow: hidden;
+    display: block;
+  }
+  .hero-line > span {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.65;
+    color: #ded7cd;
+    max-width: 600px;
+    margin-bottom: 30px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    border-top: 1px solid var(--border-dark);
+    padding-top: 22px;
+  }
+  .meta-lbl {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 4px;
+  }
+  .meta-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: #faf8f5;
+  }
+  @media (max-width: 820px) {
+    .hero {
+      padding: 104px 0 36px;
+    }
+    .hero-meta {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .moment-pill {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .hero-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const video = document.getElementById('heroVideo') as HTMLVideoElement | null;
+  const label = document.getElementById('momentLabel');
+  const dots = document.querySelectorAll('.m-dot');
+  const labels = [
+    '01 / 07 · ADORAÇÃO',
+    '02 / 07 · LOUVOR',
+    '03 / 07 · FAMÍLIA',
+    '04 / 07 · CELEBRAÇÃO',
+    '05 / 07 · UNÇÃO',
+    '06 / 07 · CLAMOR',
+    '07 / 07 · PALAVRA',
+  ];
+
+  if (video && label && dots.length) {
+    video.addEventListener('timeupdate', () => {
+      const dur = video.duration || 19.6;
+      const idx = Math.min(6, Math.floor((video.currentTime / dur) * 7));
+      label.textContent = labels[idx];
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    });
+  }
+</script>

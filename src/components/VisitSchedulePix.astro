@@ -1,0 +1,369 @@
+---
+import { APP_URL, CHURCH, gerarPixBrCode } from '../data/church';
+
+const pixBrCode = gerarPixBrCode('IBPMCRSITE');
+const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encodeURIComponent(pixBrCode)}`;
+const whatsappUrl = `https://wa.me/${CHURCH.whatsappSecretaria}?text=${encodeURIComponent(
+  'Olá! Visitei o site oficial da IBPM Carvalho Ramos e gostaria de mais informações.'
+)}`;
+---
+
+<section class="visit-sec" id="visite">
+  <div class="container">
+    <div class="visit-top">
+      <div class="visit-info">
+        <span class="section-kicker">04 / HORÁRIOS &amp; LOCALIZAÇÃO</span>
+        <h2 class="serif">Venha cultuar <em class="accent">conosco.</em></h2>
+        <p class="visit-address">
+          <strong>{CHURCH.endereco}</strong><br />
+          {CHURCH.cidadeUf}
+        </p>
+
+        <div class="sanctuary-photo">
+          <img
+            src="/images/templo-culto.webp"
+            alt="Culto presencial na Igreja Batista Pentecostal Mundial em Carvalho Ramos"
+            loading="lazy"
+            width="540"
+            height="304"
+          />
+          <span class="photo-caption mono">TEMPLO SEDE · CAMPO GRANDE, RJ</span>
+        </div>
+
+        <div class="visit-actions">
+          <a class="btn btn-primary" href={CHURCH.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+            Abrir no Google Maps →
+          </a>
+          <a class="btn btn-outline-dark" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            Falar com a Secretaria
+          </a>
+        </div>
+      </div>
+
+      <div class="schedule-col">
+        <div class="schedule-head mono">GRADE SEMANAL OFICIAL (7 ENCONTROS)</div>
+        {CHURCH.horariosFixos.map((h) => (
+          <div class="schedule-row">
+            <div class="sch-day mono">
+              <span>{h.dia}</span>
+              <strong>{h.horario}</strong>
+            </div>
+            <div class="sch-body">
+              <div class="sch-title serif">{h.titulo}</div>
+              <div class="sch-detail">{h.detalhe}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÍZIMOS & OFERTAS INLINE COM PIX OFICIAL BACEN -->
+<section class="pix-sec" id="contribuir">
+  <div class="container pix-grid">
+    <div class="pix-left">
+      <span class="section-kicker">05 / DÍZIMOS &amp; OFERTAS • TAXA ZERO</span>
+      <h2 class="serif">Contribua com <em class="gold">alegria e transparência.</em></h2>
+      <p class="pix-verse serif">
+        {CHURCH.pix.versiculo} — <span>{CHURCH.pix.versiculoRef}</span>
+      </p>
+
+      <div class="pix-meta">
+        <div>
+          <div class="pix-lbl mono">CHAVE PIX (TELEFONE)</div>
+          <div class="pix-val mono">{CHURCH.pix.chaveExibicao}</div>
+        </div>
+        <div>
+          <div class="pix-lbl mono">CNPJ • {CHURCH.pix.banco.toUpperCase()}</div>
+          <div class="pix-val-sm mono">{CHURCH.cnpj}</div>
+        </div>
+      </div>
+
+      <div class="pix-actions">
+        <button class="btn btn-white" id="btnCopyKey" type="button" data-copy="21964314263">
+          Copiar Chave PIX
+        </button>
+        <button class="btn btn-primary" id="btnCopyBr" type="button" data-copy={pixBrCode}>
+          Copiar PIX Copia-e-Cola
+        </button>
+        <a class="btn btn-ghost-light" href={`${APP_URL}/perfil`}>
+          PIX Discriminado por Projeto →
+        </a>
+      </div>
+    </div>
+
+    <div class="qr-card">
+      <img src={qrUrl} alt="QR Code PIX oficial IBPM Carvalho Ramos" width="210" height="210" loading="lazy" />
+      <div class="qr-title">{CHURCH.pix.titular}</div>
+      <div class="qr-sub mono">{CHURCH.pix.banco} • 0% TAXA</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit-sec {
+    background: var(--alabaster);
+    padding: clamp(72px, 9vw, 118px) 0;
+  }
+  .visit-top {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 54px;
+    align-items: start;
+  }
+  .visit-sec h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.06;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .visit-sec h2 .accent {
+    color: var(--crimson);
+    font-style: italic;
+  }
+  .visit-address {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .visit-address strong {
+    color: var(--ink);
+  }
+  .sanctuary-photo {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    background: var(--charcoal);
+  }
+  .sanctuary-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .photo-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(20, 17, 15, 0.78);
+    color: var(--gold-soft);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 138, 43, 0.35);
+  }
+  .visit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .schedule-col {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px 28px;
+  }
+  .schedule-head {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--crimson);
+    font-weight: 700;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .schedule-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .sch-day {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--crimson);
+  }
+  .sch-day strong {
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .sch-title {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .sch-detail {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* PIX BAND */
+  .pix-sec {
+    background: var(--charcoal);
+    color: #faf8f5;
+    padding: clamp(72px, 9vw, 112px) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pix-sec::before {
+    content: '';
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    right: -120px;
+    top: -120px;
+    background: radial-gradient(circle, rgba(200, 138, 43, 0.24), rgba(169, 29, 29, 0.12) 55%, transparent 72%);
+    pointer-events: none;
+  }
+  .pix-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .pix-sec h2 {
+    font-size: clamp(32px, 4vw, 50px);
+    line-height: 1.08;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .pix-sec h2 .gold {
+    color: var(--gold-soft);
+    font-style: italic;
+  }
+  .pix-verse {
+    font-size: 22px;
+    font-style: italic;
+    color: #ded6cc;
+    line-height: 1.45;
+    margin-bottom: 28px;
+    max-width: 620px;
+  }
+  .pix-verse span {
+    font-style: normal;
+    font-size: 14px;
+    color: var(--gold-soft);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+  }
+  .pix-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 18px 22px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-dark);
+    margin-bottom: 24px;
+  }
+  .pix-lbl {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    margin-bottom: 4px;
+  }
+  .pix-val {
+    font-size: 22px;
+    font-weight: 600;
+    color: #faf8f5;
+  }
+  .pix-val-sm {
+    font-size: 16px;
+    font-weight: 500;
+    color: #e4ddd3;
+    margin-top: 4px;
+  }
+  .pix-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .qr-card {
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    text-align: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 290px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .qr-card img {
+    display: block;
+    margin: 0 auto 14px;
+    width: 210px;
+    height: 210px;
+  }
+  .qr-title {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .qr-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  @media (max-width: 900px) {
+    .visit-top,
+    .pix-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .schedule-col {
+      padding: 20px 18px;
+    }
+    .schedule-row {
+      grid-template-columns: 92px 1fr;
+    }
+  }
+</style>
+
+<script>
+  function bindCopy(id: string, okText: string) {
+    const btn = document.getElementById(id) as HTMLButtonElement | null;
+    if (!btn) return;
+    const orig = btn.textContent || '';
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(val);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.textContent = okText;
+      btn.classList.add('btn-success');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('btn-success');
+      }, 2400);
+    });
+  }
+  bindCopy('btnCopyKey', '✓ Chave 21 96431-4263 Copiada!');
+  bindCopy('btnCopyBr', '✓ PIX Copia-e-Cola Copiado!');
+</script>
