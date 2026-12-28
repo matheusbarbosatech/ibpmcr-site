@@ -1,5 +1,26 @@
 ---
 import { APP_URL, CHURCH } from '../data/church';
+
+const searchItems = [
+  { title: 'IBPMCR Play — Cultos, Cortes & Kids', sub: 'Transmissões ao vivo, cortes para WhatsApp e canal Kids sem anúncios', cat: 'Streaming', href: `${APP_URL}/videos`, kw: 'play video videos culto ao vivo pregacao cortes reels kids youtube' },
+  { title: 'IBPMCR Jogos & Salinha Kids', sub: 'Termo Bíblico, Conexões, Quiz EBD e jogos para crianças (3–10 anos)', cat: 'Jogos', href: `${APP_URL}/jogos`, kw: 'jogos jogo termo biblico conexoes quiz ebd kids salinha crianca professora' },
+  { title: 'Lojinha, Material EBD & Bazar Solidário', sub: 'Camisas oficiais, Revistas da EBD, Apostila e peças únicas do Bazar', cat: 'Lojinha & Bazar', href: `${APP_URL}/loja`, kw: 'loja lojinha bazar camisa blusa camiseta ebd revista livro apostila comprar encomenda' },
+  { title: 'Cantina de Hoje (Pedido sem Fila)', sub: 'Cardápio ao vivo, PIX BACEN exato taxa zero e senha expressa #74', cat: 'Cantina', href: `${APP_URL}/cantina`, kw: 'cantina salgado coxinha empadao lanche comer quentinha refrigerante pix' },
+  { title: 'Modo Culto de Domingo', sub: 'Bíblia, Letras do Louvor, Anotações, Check-in Kids e botão Aceitei Jesus', cat: 'Culto', href: `${APP_URL}/modo-culto`, kw: 'modo culto domingo celebracao aceitei jesus anotacoes' },
+  { title: 'Check-in Seguro • Salinha Kids', sub: 'Cadastro dos filhos com código único K-XXX e QR Code', cat: 'Salinha Kids', href: `${APP_URL}/checkin-kids`, kw: 'checkin check-in kids salinha crianca filho seguranca qrcode' },
+  { title: 'Letras do Louvor & Harpa Cristã', sub: 'Hinos e louvores com tom musical e ajuste de fonte A- / A+', cat: 'Louvor', href: `${APP_URL}/louvor`, kw: 'louvor harpa musica hino cifra letra cantar' },
+  { title: 'Devocional 3 Min & Primeiros Passos', sub: 'Palavra diária, Comunidade na Palavra e trilha de 7 dias', cat: 'Palavra', href: `${APP_URL}/devocional`, kw: 'devocional palavra versiculo trilha 7 dias' },
+  { title: 'Bíblia Sagrada', sub: 'Leitura bíblica integrada dentro do WebApp', cat: 'Palavra', href: `${APP_URL}/biblia`, kw: 'biblia sagrada escritura livro capitulo' },
+  { title: 'Refúgio Silencioso, Oração & Gabinete', sub: '5 botões anônimos em 1 toque, Mural Estou Orando e Gabinete Pastoral', cat: 'Comunhão', href: `${APP_URL}/oracao`, kw: 'oracao refugio silencioso ansiedade insonia gabinete pastor testemunho' },
+  { title: 'RCA — Reunião de Corações Ardentes', sub: 'Pequenos grupos nos lares de Campo Grande (Segundas 19h30)', cat: 'Comunhão', href: `${APP_URL}/celulas`, kw: 'rca celula celulas lares segunda bairro grupo' },
+  { title: 'Face a Face com Deus (Sítio Peniel)', sub: 'Encontrista, Trabalhador ou Apadrinhe uma Vida (cota R$ 55)', cat: 'Eventos', href: `${APP_URL}/face-a-face`, kw: 'face a face encontro retiro sitio peniel apadrinhar' },
+  { title: 'Escalas de Voluntários & Ministérios', sub: 'Confirmação em 1 toque para Louvor, Mídia, Recepção e Salinha', cat: 'Serviço', href: `${APP_URL}/escalas`, kw: 'escalas escala voluntario servir ministerio midia' },
+  { title: 'PIX Oficial (Taxa Zero — Bradesco)', sub: 'Chave telefone 21 96431-4263 · CNPJ 30.039.267/0002-34 · Valores rápidos', cat: 'Contribuir', href: '/#contribuir', kw: 'pix dizimo oferta contribuir bradesco cnpj doar' },
+  { title: 'Horários de Culto & Endereço', sub: 'Rua Punta Del Este, 18 — Campo Grande, RJ (7 encontros semanais)', cat: 'Visite', href: '/#visite', kw: 'horario horarios endereco onde fica mapa domingo quarta ebd jardim sopao cafe' },
+  { title: 'Nossa História (2002 → 2009 → 2027)', sub: 'Da casa do irmão Júlio & irmã Cátia rumo aos 18 anos da IBPMCR', cat: 'História', href: '/#historia', kw: 'historia fundacao 2009 18 anos salim tingui piaui portugal' },
+  { title: 'Primeira Visita (Dúvidas Frequentes)', sub: 'LIBRAS, crianças, entrada gratuita, como usar no iPhone e Android', cat: 'FAQ', href: '/#duvidas', kw: 'duvidas faq primeira visita libras estacionamento gratuito' },
+  { title: 'Política de Privacidade & LGPD', sub: 'Segurança de dados, termos de uso e exclusão de conta', cat: 'LGPD', href: '/privacidade', kw: 'privacidade lgpd termos dados excluir conta' },
+];
 ---
 
 <header class="site-header" transition:persist>
@@ -14,39 +35,107 @@ import { APP_URL, CHURCH } from '../data/church';
 
     <nav class="desktop-nav" aria-label="Navegação principal">
       <a href="/#manifesto">Quem Somos</a>
-      <a href="/#aplicativo">O Aplicativo</a>
-      <a href="/#historia">Nossa História</a>
+      <a href="/#aplicativo">SuperApp V3</a>
+      <a href="/#historia">História</a>
       <a href="/#visite">Horários &amp; PIX</a>
-      <a href="/#duvidas">Primeira Visita</a>
-      <a class="btn btn-primary nav-cta" href={`${APP_URL}/inicio`}>Abrir WebApp →</a>
+      <a href={`${APP_URL}/loja`}>Lojinha &amp; Bazar</a>
+      <button
+        class="search-trigger"
+        id="openSearchDesktop"
+        type="button"
+        aria-label="Pesquisar no site e no app (Ctrl+K)"
+        title="Pesquisar (Ctrl+K)"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span>Buscar</span>
+      </button>
+      <a class="btn btn-primary nav-cta" href={`${APP_URL}/inicio`}>Abrir App →</a>
     </nav>
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      type="button"
-      aria-label="Abrir menu"
-      aria-expanded="false"
-      aria-controls="mobileDrawer"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <div class="mobile-right">
+      <button
+        class="search-icon-mobile"
+        id="openSearchMobile"
+        type="button"
+        aria-label="Pesquisar no site e no app"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </button>
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <a href="/#manifesto">Quem Somos</a>
-    <a href="/#aplicativo">O Aplicativo v2.0</a>
+    <a href="/#aplicativo">SuperApp V3.0 (Play &amp; Jogos)</a>
+    <a href={`${APP_URL}/loja`}>Lojinha, EBD &amp; Bazar Solidário</a>
     <a href="/#historia">Nossa História</a>
     <a href="/#visite">Horários, Endereço &amp; PIX</a>
     <a href="/#duvidas">Primeira Visita</a>
     <a href="/privacidade">Privacidade (LGPD)</a>
     <a class="btn btn-primary" href={`${APP_URL}/inicio`} style="width:100%;margin-top:8px">
-      Abrir WebApp da Igreja →
+      Abrir SuperApp V3.0 →
     </a>
   </div>
 </header>
+
+<!-- MODAL GLOBAL DE PESQUISA (LUPA / CTRL+K) -->
+<div class="search-backdrop" id="searchModal" hidden role="dialog" aria-modal="true" aria-label="Pesquisa rápida IBPMCR">
+  <div class="search-panel">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A91D1D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="siteSearchInput"
+        type="search"
+        placeholder="Buscar cultos, jogos, lojinha, bazar, cantina, PIX, oração..."
+        autocomplete="off"
+      />
+      <button id="closeSearchBtn" type="button" class="search-close" aria-label="Fechar busca">ESC</button>
+    </div>
+
+    <div class="search-tags">
+      {['Lojinha', 'Bazar', 'Jogos', 'Kids', 'Cantina', 'PIX', 'Louvor', 'Oração'].map((t) => (
+        <button type="button" class="s-tag" data-tag={t}>{t}</button>
+      ))}
+    </div>
+
+    <div class="search-results" id="siteSearchResults">
+      {searchItems.map((it) => (
+        <a
+          class="s-item"
+          href={it.href}
+          data-search={`${it.title} ${it.sub} ${it.cat} ${it.kw}`.toLowerCase()}
+        >
+          <div>
+            <div class="s-item-title">{it.title}</div>
+            <div class="s-item-sub">{it.sub}</div>
+          </div>
+          <span class="s-item-cat mono">{it.cat}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
 
 <style>
   .site-header {
@@ -55,7 +144,7 @@ import { APP_URL, CHURCH } from '../data/church';
     left: 0;
     right: 0;
     z-index: 60;
-    background: rgba(20, 17, 15, 0.78);
+    background: rgba(20, 17, 15, 0.8);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-dark);
@@ -67,7 +156,7 @@ import { APP_URL, CHURCH } from '../data/church';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
   .brand {
     display: flex;
@@ -98,7 +187,7 @@ import { APP_URL, CHURCH } from '../data/church';
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 18px;
   }
   .desktop-nav a:not(.btn) {
     color: #e4ddd3;
@@ -110,22 +199,50 @@ import { APP_URL, CHURCH } from '../data/church';
   .desktop-nav a:not(.btn):hover {
     color: var(--gold-soft);
   }
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #efe9e1;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .search-trigger:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold-soft);
+  }
   .nav-cta {
     padding: 9px 16px;
     font-size: 13px;
   }
-  .menu-toggle {
+  .mobile-right {
     display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-icon-mobile,
+  .menu-toggle {
     width: 40px;
     height: 40px;
     border-radius: 8px;
     border: 1px solid var(--border-dark);
-    background: rgba(255, 255, 255, 0.06);
-    flex-direction: column;
+    background: rgba(255, 255, 255, 0.07);
+    color: #faf8f5;
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
     cursor: pointer;
+  }
+  .menu-toggle {
+    flex-direction: column;
+    gap: 5px;
   }
   .menu-toggle span {
     width: 18px;
@@ -151,11 +268,133 @@ import { APP_URL, CHURCH } from '../data/church';
     font-weight: 500;
     padding: 4px 0;
   }
-  @media (max-width: 900px) {
+
+  /* MODAL DE BUSCA */
+  .search-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(14, 11, 9, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 84px 16px 24px;
+  }
+  .search-backdrop[hidden] {
+    display: none;
+  }
+  .search-panel {
+    width: 100%;
+    max-width: 620px;
+    background: var(--alabaster);
+    color: var(--ink);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+  .search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-input-row input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: transparent;
+  }
+  .search-close {
+    border: 1px solid var(--border);
+    background: var(--alabaster);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .search-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--parchment);
+  }
+  .s-tag {
+    border: 1px solid #d9cfbe;
+    background: #ffffff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .s-tag:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .search-results {
+    max-height: 410px;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .s-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid transparent;
+    transition: border-color 0.18s, transform 0.18s;
+  }
+  .s-item:hover {
+    border-color: var(--crimson);
+    transform: translateX(3px);
+  }
+  .s-item[hidden] {
+    display: none;
+  }
+  .s-item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .s-item-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .s-item-cat {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--parchment);
+    color: var(--crimson);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  @media (max-width: 980px) {
     .desktop-nav {
       display: none;
     }
-    .menu-toggle {
+    .mobile-right {
       display: flex;
     }
   }
@@ -182,4 +421,63 @@ import { APP_URL, CHURCH } from '../data/church';
       });
     });
   }
+
+  // Modal de Busca Global (Lupa + Ctrl+K / Cmd+K)
+  const modal = document.getElementById('searchModal');
+  const input = document.getElementById('siteSearchInput') as HTMLInputElement | null;
+  const closeBtn = document.getElementById('closeSearchBtn');
+  const openDesk = document.getElementById('openSearchDesktop');
+  const openMob = document.getElementById('openSearchMobile');
+  const items = Array.from(document.querySelectorAll('.s-item')) as HTMLElement[];
+
+  function norm(s: string) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function filterSearch(q: string) {
+    const nq = norm(q.trim());
+    items.forEach((el) => {
+      const hay = norm(el.dataset.search || '');
+      if (!nq || hay.includes(nq)) el.removeAttribute('hidden');
+      else el.setAttribute('hidden', '');
+    });
+  }
+  function openSearch() {
+    if (!modal) return;
+    modal.removeAttribute('hidden');
+    if (input) {
+      input.value = '';
+      filterSearch('');
+      setTimeout(() => input.focus(), 40);
+    }
+  }
+  function closeSearch() {
+    modal?.setAttribute('hidden', '');
+  }
+
+  openDesk?.addEventListener('click', openSearch);
+  openMob?.addEventListener('click', openSearch);
+  closeBtn?.addEventListener('click', closeSearch);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeSearch();
+  });
+  input?.addEventListener('input', () => filterSearch(input.value));
+  document.querySelectorAll('.s-tag').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tag = (btn as HTMLElement).dataset.tag || '';
+      if (input) {
+        input.value = tag;
+        filterSearch(tag);
+        input.focus();
+      }
+    });
+  });
+  items.forEach((a) => a.addEventListener('click', closeSearch));
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === 'Escape') {
+      closeSearch();
+    }
+  });
 </script>
