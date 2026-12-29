@@ -76,6 +76,7 @@ import { CHURCH } from '../data/church';
   .gal-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
     gap: 16px;
   }
   .gal-card {
@@ -85,12 +86,11 @@ import { CHURCH } from '../data/church';
     overflow: hidden;
     background: var(--charcoal);
     border: 1px solid var(--border);
-    aspect-ratio: 16 / 10;
+    height: 100%;
   }
   .gal-card.featured {
     grid-column: span 2;
-    aspect-ratio: auto;
-    min-height: 310px;
+    grid-row: span 2;
   }
   .gal-card img {
     display: block;
@@ -142,20 +142,21 @@ import { CHURCH } from '../data/church';
     }
     .gal-grid {
       grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 215px;
     }
     .gal-card.featured {
       grid-column: span 2;
-      min-height: 240px;
+      grid-row: span 1;
     }
   }
   @media (max-width: 580px) {
     .gal-grid {
       grid-template-columns: 1fr;
+      grid-auto-rows: 220px;
     }
     .gal-card.featured {
       grid-column: span 1;
-      aspect-ratio: 16 / 10;
-      min-height: 0;
+      grid-row: span 1;
     }
     .gal-card.featured .gal-title {
       font-size: 21px;

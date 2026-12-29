@@ -120,6 +120,12 @@ export const CHURCH = {
       titulo: 'Pais e filhos crescendo juntos na presença de Deus',
       featured: false,
     },
+    {
+      img: '/images/galeria/galeria_12_lideranca.webp',
+      tag: 'LIDERANÇA',
+      titulo: 'Pastores e líderes servindo a igreja com amor',
+      featured: false,
+    },
   ],
   horariosFixos: [
     {
