@@ -2,23 +2,21 @@
 import { APP_URL, CHURCH } from '../data/church';
 
 const searchItems = [
-  { title: 'IBPMCR Play — Cultos, Cortes & Kids', sub: 'Transmissões ao vivo, cortes para WhatsApp e canal Kids sem anúncios', cat: 'Streaming', href: `${APP_URL}/videos`, kw: 'play video videos culto ao vivo pregacao cortes reels kids youtube' },
-  { title: 'IBPMCR Jogos & Salinha Kids', sub: 'Termo Bíblico, Conexões, Quiz EBD e jogos para crianças (3–10 anos)', cat: 'Jogos', href: `${APP_URL}/jogos`, kw: 'jogos jogo termo biblico conexoes quiz ebd kids salinha crianca professora' },
-  { title: 'Lojinha, Material EBD & Bazar Solidário', sub: 'Camisas oficiais, Revistas da EBD, Apostila e peças únicas do Bazar', cat: 'Lojinha & Bazar', href: `${APP_URL}/loja`, kw: 'loja lojinha bazar camisa blusa camiseta ebd revista livro apostila comprar encomenda' },
-  { title: 'Cantina de Hoje (Pedido sem Fila)', sub: 'Cardápio ao vivo, PIX BACEN exato taxa zero e senha expressa #74', cat: 'Cantina', href: `${APP_URL}/cantina`, kw: 'cantina salgado coxinha empadao lanche comer quentinha refrigerante pix' },
-  { title: 'Modo Culto de Domingo', sub: 'Bíblia, Letras do Louvor, Anotações, Check-in Kids e botão Aceitei Jesus', cat: 'Culto', href: `${APP_URL}/modo-culto`, kw: 'modo culto domingo celebracao aceitei jesus anotacoes' },
+  { title: 'Cultos & 508 Pregações + Bíblia', sub: 'Transmissões ao vivo, playlists por tema e Bíblia aberta abaixo do vídeo', cat: 'Cultos', href: `${APP_URL}/videos`, kw: 'video videos culto cultos ao vivo pregacao youtube playlist biblia' },
+  { title: 'Louvores da IBPMCR (2026)', sub: 'Letras limpas, ajuste de fonte A-/A+, Modo Telão e áudio dentro do app', cat: 'Louvor', href: `${APP_URL}/louvor`, kw: 'louvor harpa musica hino letra cantar' },
+  { title: 'Bíblia Sagrada (66 Livros)', sub: 'Leitura bíblica completa integrada dentro do aplicativo', cat: 'Palavra', href: `${APP_URL}/biblia`, kw: 'biblia sagrada escritura livro capitulo' },
+  { title: 'Cantina da Igreja (Pedido sem Fila)', sub: 'Cardápio do dia ao vivo, PIX exato taxa zero e retirada rápida', cat: 'Cantina', href: `${APP_URL}/cantina`, kw: 'cantina salgado coxinha empadao lanche comer refrigerante pix' },
+  { title: 'Oração, Refúgio Silencioso & Gabinete', sub: '5 botões anônimos em 1 toque, Mural Estou Orando e Gabinete Pastoral', cat: 'Igreja', href: `${APP_URL}/oracao`, kw: 'oracao refugio silencioso ansiedade insonia gabinete pastor testemunho' },
+  { title: 'RCA — Reunião de Corações Ardentes', sub: 'Pequenos grupos nos lares de Campo Grande (Segundas 19h30)', cat: 'Igreja', href: `${APP_URL}/celulas`, kw: 'rca celula celulas lares segunda bairro grupo' },
+  { title: 'Jogos Bíblicos & Salinha Kids', sub: 'Termo Bíblico, Conexões, Quiz EBD e jogos para crianças (3–10 anos)', cat: 'Família', href: `${APP_URL}/jogos`, kw: 'jogos jogo termo biblico conexoes quiz ebd kids salinha crianca professora' },
   { title: 'Check-in Seguro • Salinha Kids', sub: 'Cadastro dos filhos com código único K-XXX e QR Code', cat: 'Salinha Kids', href: `${APP_URL}/checkin-kids`, kw: 'checkin check-in kids salinha crianca filho seguranca qrcode' },
-  { title: 'Letras do Louvor & Harpa Cristã', sub: 'Hinos e louvores com tom musical e ajuste de fonte A- / A+', cat: 'Louvor', href: `${APP_URL}/louvor`, kw: 'louvor harpa musica hino cifra letra cantar' },
-  { title: 'Devocional 3 Min & Primeiros Passos', sub: 'Palavra diária, Comunidade na Palavra e trilha de 7 dias', cat: 'Palavra', href: `${APP_URL}/devocional`, kw: 'devocional palavra versiculo trilha 7 dias' },
-  { title: 'Bíblia Sagrada', sub: 'Leitura bíblica integrada dentro do WebApp', cat: 'Palavra', href: `${APP_URL}/biblia`, kw: 'biblia sagrada escritura livro capitulo' },
-  { title: 'Refúgio Silencioso, Oração & Gabinete', sub: '5 botões anônimos em 1 toque, Mural Estou Orando e Gabinete Pastoral', cat: 'Comunhão', href: `${APP_URL}/oracao`, kw: 'oracao refugio silencioso ansiedade insonia gabinete pastor testemunho' },
-  { title: 'RCA — Reunião de Corações Ardentes', sub: 'Pequenos grupos nos lares de Campo Grande (Segundas 19h30)', cat: 'Comunhão', href: `${APP_URL}/celulas`, kw: 'rca celula celulas lares segunda bairro grupo' },
-  { title: 'Face a Face com Deus (Sítio Peniel)', sub: 'Encontrista, Trabalhador ou Apadrinhe uma Vida (cota R$ 55)', cat: 'Eventos', href: `${APP_URL}/face-a-face`, kw: 'face a face encontro retiro sitio peniel apadrinhar' },
+  { title: 'Face a Face com Deus (Sítio Peniel)', sub: 'Encontrista, Trabalhador ou Apadrinhe uma Vida', cat: 'Eventos', href: `${APP_URL}/face-a-face`, kw: 'face a face encontro retiro sitio peniel apadrinhar' },
+  { title: 'Devocional 3 Min & Primeiros Passos', sub: 'Palavra diária e trilha de 7 dias na fé', cat: 'Palavra', href: `${APP_URL}/devocional`, kw: 'devocional palavra versiculo trilha 7 dias' },
   { title: 'Escalas de Voluntários & Ministérios', sub: 'Confirmação em 1 toque para Louvor, Mídia, Recepção e Salinha', cat: 'Serviço', href: `${APP_URL}/escalas`, kw: 'escalas escala voluntario servir ministerio midia' },
-  { title: 'PIX Oficial (Taxa Zero — Bradesco)', sub: 'Chave telefone 21 96431-4263 · CNPJ 30.039.267/0002-34 · Valores rápidos', cat: 'Contribuir', href: '/#contribuir', kw: 'pix dizimo oferta contribuir bradesco cnpj doar' },
   { title: 'Horários de Culto & Endereço', sub: 'Rua Punta Del Este, 18 — Campo Grande, RJ (7 encontros semanais)', cat: 'Visite', href: '/#visite', kw: 'horario horarios endereco onde fica mapa domingo quarta ebd jardim sopao cafe' },
+  { title: 'Dízimos & Ofertas (PIX Bradesco)', sub: 'Chave telefone 21 96431-4263 · CNPJ 30.039.267/0002-34 · Taxa zero', cat: 'Contribuir', href: '/#contribuir', kw: 'pix dizimo oferta contribuir bradesco cnpj doar' },
   { title: 'Nossa História (2002 → 2009 → 2027)', sub: 'Da casa do irmão Júlio & irmã Cátia rumo aos 18 anos da IBPMCR', cat: 'História', href: '/#historia', kw: 'historia fundacao 2009 18 anos salim tingui piaui portugal' },
-  { title: 'Primeira Visita (Dúvidas Frequentes)', sub: 'LIBRAS, crianças, entrada gratuita, como usar no iPhone e Android', cat: 'FAQ', href: '/#duvidas', kw: 'duvidas faq primeira visita libras estacionamento gratuito' },
+  { title: 'Primeira Visita (Dúvidas Frequentes)', sub: 'Salinha Kids, entrada gratuita, como baixar o app no Android e iPhone', cat: 'FAQ', href: '/#duvidas', kw: 'duvidas faq primeira visita criancas gratuito baixar app' },
   { title: 'Política de Privacidade & LGPD', sub: 'Segurança de dados, termos de uso e exclusão de conta', cat: 'LGPD', href: '/privacidade', kw: 'privacidade lgpd termos dados excluir conta' },
 ];
 ---
@@ -35,10 +33,10 @@ const searchItems = [
 
     <nav class="desktop-nav" aria-label="Navegação principal">
       <a href="/#manifesto">Quem Somos</a>
-      <a href="/#aplicativo">SuperApp V3</a>
+      <a href="/#galeria">Nossa Igreja</a>
+      <a href="/#aplicativo">Nosso App</a>
       <a href="/#historia">História</a>
-      <a href="/#visite">Horários &amp; PIX</a>
-      <a href={`${APP_URL}/loja`}>Lojinha &amp; Bazar</a>
+      <a href="/#visite">Horários</a>
       <button
         class="search-trigger"
         id="openSearchDesktop"
@@ -46,13 +44,13 @@ const searchItems = [
         aria-label="Pesquisar no site e no app (Ctrl+K)"
         title="Pesquisar (Ctrl+K)"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
         <span>Buscar</span>
       </button>
-      <a class="btn btn-primary nav-cta" href={`${APP_URL}/inicio`}>Abrir App →</a>
+      <a class="btn btn-primary nav-cta" href="/#baixar-app">Baixe Nosso App</a>
     </nav>
 
     <div class="mobile-right">
@@ -84,14 +82,14 @@ const searchItems = [
 
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <a href="/#manifesto">Quem Somos</a>
-    <a href="/#aplicativo">SuperApp V3.0 (Play &amp; Jogos)</a>
-    <a href={`${APP_URL}/loja`}>Lojinha, EBD &amp; Bazar Solidário</a>
+    <a href="/#galeria">Nossa Igreja</a>
+    <a href="/#aplicativo">Nosso Aplicativo</a>
     <a href="/#historia">Nossa História</a>
-    <a href="/#visite">Horários, Endereço &amp; PIX</a>
+    <a href="/#visite">Horários &amp; Endereço</a>
     <a href="/#duvidas">Primeira Visita</a>
     <a href="/privacidade">Privacidade (LGPD)</a>
-    <a class="btn btn-primary" href={`${APP_URL}/inicio`} style="width:100%;margin-top:8px">
-      Abrir SuperApp V3.0 →
+    <a class="btn btn-primary" href="/#baixar-app" style="width:100%;margin-top:8px">
+      Baixe Nosso App →
     </a>
   </div>
 </header>
@@ -107,14 +105,14 @@ const searchItems = [
       <input
         id="siteSearchInput"
         type="search"
-        placeholder="Buscar cultos, jogos, lojinha, bazar, cantina, PIX, oração..."
+        placeholder="Buscar cultos, Bíblia, louvores, cantina, horários, oração..."
         autocomplete="off"
       />
       <button id="closeSearchBtn" type="button" class="search-close" aria-label="Fechar busca">ESC</button>
     </div>
 
     <div class="search-tags">
-      {['Lojinha', 'Bazar', 'Jogos', 'Kids', 'Cantina', 'PIX', 'Louvor', 'Oração'].map((t) => (
+      {['Cultos', 'Bíblia', 'Louvor', 'Cantina', 'Oração', 'RCA', 'Kids', 'Horários'].map((t) => (
         <button type="button" class="s-tag" data-tag={t}>{t}</button>
       ))}
     </div>
@@ -144,7 +142,7 @@ const searchItems = [
     left: 0;
     right: 0;
     z-index: 60;
-    background: rgba(20, 17, 15, 0.8);
+    background: rgba(20, 17, 15, 0.84);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-dark);
@@ -152,7 +150,7 @@ const searchItems = [
   .header-inner {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 13px clamp(18px, 4vw, 48px);
+    padding: 12px clamp(18px, 4vw, 48px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -169,10 +167,10 @@ const searchItems = [
   .brand img {
     width: 38px;
     height: 38px;
-    border-radius: 50%;
-    background: #ffffff;
-    padding: 2px;
+    border-radius: 10px;
+    background: #f7f2ed;
     flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
   }
   .brand-name {
     font-weight: 700;
@@ -187,12 +185,12 @@ const searchItems = [
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
   }
   .desktop-nav a:not(.btn) {
     color: #e4ddd3;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 500;
     transition: color 0.2s;
   }
@@ -203,7 +201,7 @@ const searchItems = [
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 13px;
+    padding: 7px 13px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -219,7 +217,7 @@ const searchItems = [
     border-color: var(--gold-soft);
   }
   .nav-cta {
-    padding: 9px 16px;
+    padding: 9px 17px;
     font-size: 13px;
   }
   .mobile-right {

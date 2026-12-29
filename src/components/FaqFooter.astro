@@ -4,7 +4,7 @@ import { APP_URL, CHURCH } from '../data/church';
 
 <section class="faq-sec" id="duvidas">
   <div class="container faq-wrap">
-    <span class="section-kicker">06 / PRIMEIRA VISITA</span>
+    <span class="section-kicker">07 / PRIMEIRA VISITA</span>
     <h2 class="serif">Dúvidas antes de <em class="accent">nos visitar.</em></h2>
 
     <div class="faq-list">
@@ -37,19 +37,26 @@ import { APP_URL, CHURCH } from '../data/church';
     </div>
 
     <div class="footer-links">
-      <a href={`${APP_URL}/inicio`}>SuperApp V3</a>
-      <a href={`${APP_URL}/videos`}>IBPMCR Play</a>
-      <a href={`${APP_URL}/jogos`}>Jogos &amp; Kids</a>
+      <a href="/#baixar-app">Baixe Nosso App</a>
+      <a href={`${APP_URL}/videos`}>Cultos</a>
+      <a href={`${APP_URL}/louvor`}>Louvores</a>
       <a href={`${APP_URL}/cantina`}>Cantina</a>
-      <a href={`${APP_URL}/loja`}>Lojinha &amp; Bazar</a>
       <a href={`${APP_URL}/face-a-face`}>Face a Face</a>
-      <a href={`${APP_URL}/admin`}>Admin</a>
+      <a href={`${APP_URL}/admin`}>Painel Pastoral</a>
       <a href="/privacidade">Privacidade</a>
       <a href={CHURCH.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
       <a href={CHURCH.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>
     </div>
   </div>
-  <div class="footer-giant serif" aria-hidden="true">IBPM CARVALHO RAMOS</div>
+
+  <div class="container footer-wordmark-wrap">
+    <div class="footer-giant serif" aria-label="IBPM Carvalho Ramos">
+      IBPM CARVALHO RAMOS
+    </div>
+    <div class="footer-copy mono">
+      © {new Date().getFullYear()} {CHURCH.nomeCurto} · {CHURCH.lema}
+    </div>
+  </div>
 </footer>
 
 <style>
@@ -114,8 +121,7 @@ import { APP_URL, CHURCH } from '../data/church';
   .site-footer {
     background: var(--charcoal);
     color: #faf8f5;
-    padding-top: 64px;
-    overflow: hidden;
+    padding: 64px 0 44px;
   }
   .footer-top {
     display: flex;
@@ -125,7 +131,7 @@ import { APP_URL, CHURCH } from '../data/church';
     gap: 24px;
     padding-bottom: 34px;
     border-bottom: 1px solid var(--border-dark);
-    margin-bottom: 36px;
+    margin-bottom: 34px;
   }
   .footer-brand {
     font-weight: 700;
@@ -152,16 +158,25 @@ import { APP_URL, CHURCH } from '../data/church';
   .footer-links a:hover {
     color: var(--gold-soft);
   }
-  .footer-giant {
-    font-size: clamp(44px, 10.6vw, 170px);
-    line-height: 0.82;
+  .footer-wordmark-wrap {
     text-align: center;
-    color: rgba(250, 248, 245, 0.085);
-    letter-spacing: -0.03em;
+  }
+  .footer-giant {
+    font-size: clamp(24px, 5.9vw, 86px);
+    line-height: 1.08;
+    text-align: center;
+    color: rgba(250, 248, 245, 0.22);
+    letter-spacing: 0.04em;
     font-weight: 600;
-    transform: translateY(18%);
     user-select: none;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: keep-all;
+    margin-bottom: 14px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #9e958a;
   }
 </style>
 

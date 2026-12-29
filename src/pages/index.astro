@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroSection from '../components/HeroSection.astro';
 import MarqueeManifesto from '../components/MarqueeManifesto.astro';
+import ChurchGallery from '../components/ChurchGallery.astro';
 import AppShowcase from '../components/AppShowcase.astro';
 import HistoryTimeline from '../components/HistoryTimeline.astro';
 import VisitSchedulePix from '../components/VisitSchedulePix.astro';
@@ -14,6 +15,7 @@ import FaqFooter from '../components/FaqFooter.astro';
   <main>
     <HeroSection />
     <MarqueeManifesto />
+    <ChurchGallery />
     <AppShowcase />
     <HistoryTimeline />
     <VisitSchedulePix />
@@ -39,7 +41,7 @@ import FaqFooter from '../components/FaqFooter.astro';
       ease: 'power3.out',
       delay: 0.1,
     });
-    gsap.from('.hero-top-row, .hero-sub, .hero-actions, .hero-meta > div', {
+    gsap.from('.hero-top-row, .hero-sub, .hero-store-wrap, .hero-meta > div', {
       y: 20,
       opacity: 0,
       duration: 0.75,
@@ -85,12 +87,12 @@ import FaqFooter from '../components/FaqFooter.astro';
 
   // 3) Sticky Phone Showcase (Zero Fricção no scroll + clique)
   const badges = [
-    'IBPMCR PLAY • CULTOS, CORTES & KIDS',
-    'IBPMCR JOGOS • ADULTOS + SALINHA KIDS',
-    'MODO CULTO • LOUVOR & CHECK-IN KIDS',
-    'CANTINA • FICHA #74 + PIX EXATO',
-    'COMUNHÃO • ORAÇÃO, RCAS & AÇÕES',
-    'MEMBRO • PIX 1-TOQUE (TAXA ZERO)',
+    '508 CULTOS • BÍBLIA INTEGRADA',
+    'LOUVORES 2026 • LETRA + ÁUDIO',
+    'ABA IGREJA • ORAÇÃO & RCAS',
+    'CANTINA • PEDIDO SEM FILA',
+    'INÍCIO • AVISOS & BÍBLIA',
+    'MEMBRO • PIX TAXA ZERO',
   ];
   const steps = document.querySelectorAll('.feature-step');
   const imgs = document.querySelectorAll('.phone-screen img');

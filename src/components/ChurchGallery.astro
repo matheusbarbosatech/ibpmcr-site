@@ -1,0 +1,164 @@
+---
+import { CHURCH } from '../data/church';
+---
+
+<section class="gallery-sec" id="galeria">
+  <div class="container">
+    <div class="gal-head">
+      <div>
+        <span class="section-kicker">02 / NOSSA IGREJA EM IMAGENS</span>
+        <h2 class="serif">
+          Uma igreja viva, de <em class="accent">todas as gerações.</em>
+        </h2>
+      </div>
+      <p class="gal-intro">
+        Cultos de celebração, festividades, Santa Ceia, ministério infantil, louvor, conferência da família e missões — momentos reais da família IBPM Carvalho Ramos em Campo Grande.
+      </p>
+    </div>
+
+    <div class="gal-grid">
+      {CHURCH.galeriaFotos.map((foto, idx) => (
+        <figure class={`gal-card ${foto.featured ? 'featured' : ''}`}>
+          <img
+            src={foto.img}
+            alt={foto.titulo}
+            loading={idx < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+            width="640"
+            height="360"
+          />
+          <figcaption class="gal-cap">
+            <span class="gal-tag mono">{foto.tag}</span>
+            <p class="gal-title serif">{foto.titulo}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="gal-footer">
+      <a class="btn btn-outline-dark" href={CHURCH.instagramUrl} target="_blank" rel="noopener noreferrer">
+        Ver mais fotos no Instagram (@ibpmcr) →
+      </a>
+      <a class="btn btn-outline-dark" href={CHURCH.youtubeUrl} target="_blank" rel="noopener noreferrer">
+        Assistir aos cultos no YouTube →
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-sec {
+    background: var(--parchment);
+    padding: clamp(72px, 8.5vw, 114px) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .gal-head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 38px;
+  }
+  .gal-head h2 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.06;
+    font-weight: 600;
+  }
+  .gal-head h2 .accent {
+    color: var(--crimson);
+    font-style: italic;
+  }
+  .gal-intro {
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gal-card {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    aspect-ratio: 16 / 10;
+  }
+  .gal-card.featured {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    min-height: 310px;
+  }
+  .gal-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gal-card:hover img {
+    transform: scale(1.045);
+  }
+  .gal-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 44px 18px 16px;
+    background: linear-gradient(180deg, rgba(20, 17, 15, 0) 0%, rgba(20, 17, 15, 0.88) 100%);
+    color: #faf8f5;
+  }
+  .gal-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    background: rgba(20, 17, 15, 0.72);
+    border: 1px solid rgba(200, 138, 43, 0.38);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .gal-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.18;
+    color: #faf8f5;
+  }
+  .gal-card.featured .gal-title {
+    font-size: 26px;
+  }
+  .gal-footer {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .gal-head {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .gal-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .gal-card.featured {
+      grid-column: span 2;
+      min-height: 240px;
+    }
+  }
+  @media (max-width: 580px) {
+    .gal-grid {
+      grid-template-columns: 1fr;
+    }
+    .gal-card.featured {
+      grid-column: span 1;
+      aspect-ratio: 16 / 10;
+      min-height: 0;
+    }
+    .gal-card.featured .gal-title {
+      font-size: 21px;
+    }
+  }
+</style>
