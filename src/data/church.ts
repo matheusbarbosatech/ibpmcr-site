@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://ibpm-carvalho-ramos.vercel.app';
 export const APP_URL = 'https://app-ibpmcr.vercel.app';
 export const APK_URL =
-  'https://expo.dev/artifacts/eas/zPFEZWa1mFKYGpYxLRpV-PyOdqXbzzPyGMbRgBVUgmU.apk';
+  'https://expo.dev/artifacts/eas/z-pUy9iBzbJM5cyv3Ef4_S9PfapiK7wwv-aCc7VoZ8s.apk';
 
 export const CHURCH = {
   nomeCurto: 'IBPM Carvalho Ramos',
@@ -174,17 +174,17 @@ export const CHURCH = {
   appModules: [
     {
       num: '01 · CULTOS + BÍBLIA NA MESMA TELA',
-      titulo: '508 pregações do YouTube com a Bíblia aberta logo abaixo',
+      titulo: '441 pregações únicas do YouTube com a Bíblia aberta logo abaixo',
       desc: 'Assista às transmissões ao vivo e cultos organizados por playlists (Domingos, Quartas, Festividades e Campanhas) enquanto acompanha a passagem bíblica e faz suas anotações sem sair do app.',
       img: '/images/app/cultos.webp',
-      badge: '508 CULTOS • BÍBLIA INTEGRADA',
+      badge: '441 CULTOS • BÍBLIA INTEGRADA',
       href: `${APP_URL}/videos`,
       cta: 'Assistir aos Cultos',
     },
     {
       num: '02 · LOUVORES DA IGREJA',
-      titulo: 'Os louvores cantados na IBPMCR com letra limpa e áudio no app',
-      desc: 'Acompanhe os 20 louvores mais ministrados em 2026 com ajuste de tamanho de letra A-/A+, Modo Telão para cantar no culto e player integrado sem precisar sair do aplicativo.',
+      titulo: 'Louvores da IBPMCR e Harpa Cristã com letra integral no app',
+      desc: 'Acompanhe 25 louvores e hinos clássicos da Harpa Cristã com letra integral, ajuste de fonte A-/A+, Modo Telão para cantar no culto e player integrado sem sair do aplicativo.',
       img: '/images/app/louvor.webp',
       badge: 'LOUVORES 2026 • LETRA + ÁUDIO',
       href: `${APP_URL}/louvor`,
