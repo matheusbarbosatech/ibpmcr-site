@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://ibpm-carvalho-ramos.vercel.app';
 export const APP_URL = 'https://app-ibpmcr.vercel.app';
 export const APK_URL =
-  'https://ibpm-carvalho-ramos.vercel.app/downloads/IBPM_Carvalho_Ramos_v3.8.apk';
+  'https://ibpm-carvalho-ramos.vercel.app/downloads/IBPM_Carvalho_Ramos_v3.8.1.apk';
 
 export const CHURCH = {
   nomeCurto: 'IBPM Carvalho Ramos',
