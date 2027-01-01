@@ -1,0 +1,303 @@
+---
+import { APP_URL, CHURCH } from '../data/church';
+
+const inviteText =
+  '🔥 *8 Dias de Novos Começos — IBPM Carvalho Ramos*\n\n' +
+  'De *03 a 10 de janeiro de 2027*: 8 dias seguidos de clamor, jejum e ministrações!\n\n' +
+  '⏰ *Horários:*\n' +
+  '• Domingos (03/01 e 10/01): *18h* (dia 10: Encerramento com Santa Ceia)\n' +
+  '• Segunda a Sexta (04 a 08/01): *19h30*\n' +
+  '• Sábado (09/01): *19h*\n\n' +
+  '📍 Rua Punta Del Este, 18 — Campo Grande, RJ\n' +
+  'Venha com sua família viver o algo novo de Deus em 2027!\n' +
+  'https://ibpm-carvalho-ramos.vercel.app';
+
+const whatsappInviteHref = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
+---
+
+<section
+  id="campanha-8-dias"
+  class="campaign-band"
+  data-show-from="2027-01-01T00:00:00-03:00"
+  data-start="2027-01-03T00:00:00-03:00"
+  data-end="2027-01-10T23:59:59-03:00"
+  aria-label="Campanha 8 Dias de Novos Começos"
+>
+  <div class="container">
+    <div class="campaign-card">
+      <div class="campaign-left">
+        <div class="campaign-badges">
+          <span class="c-badge c-badge-live" id="campaignStatusBadge">
+            <span class="c-dot"></span>
+            <span id="campaignStatusText">COMEÇA DIA 03/01 • 03 A 10 DE JANEIRO</span>
+          </span>
+          <span class="c-badge c-badge-gold mono" id="campaignTodayBadge">
+            CLAMOR • JEJUM • MINISTRAÇÕES
+          </span>
+        </div>
+
+        <h2 class="serif campaign-title">
+          8 Dias de <em>Novos Começos</em>
+        </h2>
+
+        <p class="campaign-desc">
+          De <strong>03 a 10 de janeiro</strong>, viveremos <strong>8 cultos seguidos</strong> de clamor,
+          jejum e Palavra consagrando 2027 ao Senhor — com participação do <strong>Pr. Marcos Portelo</strong>,
+          <strong>Jean Caleu</strong> e pregadores convidados, encerrando no <strong>domingo dia 10 com a Santa Ceia do Senhor</strong>.
+        </p>
+
+        <div class="campaign-actions">
+          <a href={whatsappInviteHref} target="_blank" rel="noopener noreferrer" class="c-btn c-btn-red">
+            Convidar Família no WhatsApp →
+          </a>
+          <a href={`${APP_URL}/videos`} target="_blank" rel="noopener noreferrer" class="c-btn c-btn-ghost">
+            Assistir no App / YouTube
+          </a>
+          <a href={CHURCH.googleMapsUrl} target="_blank" rel="noopener noreferrer" class="c-btn c-btn-ghost">
+            Como Chegar
+          </a>
+        </div>
+      </div>
+
+      <div class="campaign-schedule">
+        <div class="sched-head mono">HORÁRIOS DA CAMPANHA (03 A 10/01)</div>
+        <div class="sched-item" data-days="0">
+          <div class="sched-day">Domingos <span class="sched-dates">(03/01 e 10/01)</span></div>
+          <div class="sched-time mono">18h00</div>
+          <div class="sched-note">Abertura dia 03 • Encerramento com Santa Ceia dia 10</div>
+        </div>
+        <div class="sched-item" data-days="1,2,3,4,5">
+          <div class="sched-day">Segunda a Sexta <span class="sched-dates">(04 a 08/01)</span></div>
+          <div class="sched-time mono">19h30</div>
+          <div class="sched-note">Noites de clamor, jejum e ministração da Palavra</div>
+        </div>
+        <div class="sched-item" data-days="6">
+          <div class="sched-day">Sábado <span class="sched-dates">(09/01)</span></div>
+          <div class="sched-time mono">19h00</div>
+          <div class="sched-note">Penúltima noite — traga sua família e vizinhança</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function initCampaign8Dias() {
+    const band = document.getElementById('campanha-8-dias');
+    if (!band) return;
+
+    const showFrom = new Date(band.dataset.showFrom || '2027-01-01T00:00:00-03:00').getTime();
+    const startMs = new Date(band.dataset.start || '2027-01-03T00:00:00-03:00').getTime();
+    const endMs = new Date(band.dataset.end || '2027-01-10T23:59:59-03:00').getTime();
+    const nowMs = Date.now();
+
+    // Auto-encerra imediatamente após 10/01/2027 23:59:59 (Horário de Brasília)
+    if (nowMs < showFrom || nowMs > endMs) {
+      band.style.display = 'none';
+      band.setAttribute('hidden', 'true');
+      return;
+    }
+
+    const statusText = document.getElementById('campaignStatusText');
+    const todayBadge = document.getElementById('campaignTodayBadge');
+
+    // Data atual no fuso oficial de Brasília (UTC-3)
+    const brtNow = new Date(nowMs - 3 * 60 * 60 * 1000);
+    const brtDay = brtNow.getUTCDate();
+    const brtMonth = brtNow.getUTCMonth() + 1;
+    const brtYear = brtNow.getUTCFullYear();
+    const weekday = brtNow.getUTCDay(); // 0=Dom, 1..5=Seg..Sex, 6=Sab
+
+    if (nowMs < startMs) {
+      const diffDays = Math.max(1, Math.ceil((startMs - nowMs) / (24 * 60 * 60 * 1000)));
+      if (statusText) {
+        statusText.textContent =
+          diffDays === 1
+            ? 'COMEÇA AMANHÃ (03/01) • 03 A 10 DE JANEIRO'
+            : `FALTAM ${diffDays} DIAS • 03 A 10 DE JANEIRO`;
+      }
+      if (todayBadge) todayBadge.textContent = 'ABERTURA DOMINGO 03/01 ÀS 18H';
+    } else if (brtYear === 2027 && brtMonth === 1 && brtDay >= 3 && brtDay <= 10) {
+      const diaNum = brtDay - 2; // 03/01 -> Dia 1 ... 10/01 -> Dia 8
+      const horarioHoje = weekday === 0 ? '18H' : weekday === 6 ? '19H' : '19H30';
+      if (statusText) {
+        statusText.textContent =
+          diaNum === 8
+            ? 'ÚLTIMO DIA (8 DE 8) • ENCERRAMENTO COM SANTA CEIA'
+            : `CAMPANHA ATIVA • DIA ${diaNum} DE 8`;
+      }
+      if (todayBadge) {
+        todayBadge.textContent =
+          diaNum === 8 ? 'HOJE ÀS 18H • SANTA CEIA' : `CULTO HOJE ÀS ${horarioHoje}`;
+      }
+      // Destaca a faixa do dia de hoje no cartão de horários
+      band.querySelectorAll('.sched-item').forEach((el) => {
+        const days = (el.getAttribute('data-days') || '').split(',');
+        if (days.includes(String(weekday))) {
+          el.classList.add('sched-today');
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  .campaign-band {
+    background: #14110f;
+    padding: 28px 0 34px;
+    border-bottom: 1px solid rgba(250, 248, 245, 0.1);
+  }
+  .campaign-card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 28px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(169, 29, 29, 0.22) 0%, rgba(28, 23, 20, 0.96) 55%, rgba(20, 17, 15, 0.98) 100%);
+    border: 1px solid rgba(231, 184, 106, 0.28);
+    border-radius: 22px;
+    padding: 28px 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .campaign-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .c-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .c-badge-live {
+    background: rgba(169, 29, 29, 0.9);
+    color: #fff;
+    border: 1px solid rgba(252, 165, 165, 0.4);
+  }
+  .c-badge-gold {
+    background: rgba(231, 184, 106, 0.14);
+    color: #f3d299;
+    border: 1px solid rgba(231, 184, 106, 0.35);
+  }
+  .c-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fef08a;
+    box-shadow: 0 0 8px #fef08a;
+  }
+  .campaign-title {
+    font-size: clamp(30px, 3.8vw, 44px);
+    line-height: 1.05;
+    color: #faf8f5;
+    margin-bottom: 12px;
+  }
+  .campaign-title em {
+    color: #e7b86a;
+    font-style: italic;
+  }
+  .campaign-desc {
+    color: rgba(250, 248, 245, 0.84);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .campaign-desc strong {
+    color: #fff;
+  }
+  .campaign-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .c-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .c-btn:hover {
+    transform: translateY(-1px);
+  }
+  .c-btn-red {
+    background: #a91d1d;
+    color: #fff;
+  }
+  .c-btn-red:hover {
+    background: #c12525;
+  }
+  .c-btn-ghost {
+    background: rgba(250, 248, 245, 0.08);
+    color: #faf8f5;
+    border: 1px solid rgba(250, 248, 245, 0.18);
+  }
+  .c-btn-ghost:hover {
+    background: rgba(250, 248, 245, 0.14);
+  }
+  .campaign-schedule {
+    background: rgba(250, 248, 245, 0.05);
+    border: 1px solid rgba(250, 248, 245, 0.12);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sched-head {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #e7b86a;
+    margin-bottom: 2px;
+  }
+  .sched-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3px 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: rgba(20, 17, 15, 0.65);
+    border: 1px solid rgba(250, 248, 245, 0.08);
+  }
+  .sched-item.sched-today {
+    background: rgba(169, 29, 29, 0.3);
+    border-color: rgba(231, 184, 106, 0.55);
+  }
+  .sched-day {
+    font-size: 14px;
+    font-weight: 700;
+    color: #faf8f5;
+  }
+  .sched-dates {
+    font-weight: 500;
+    font-size: 12.5px;
+    color: rgba(250, 248, 245, 0.66);
+  }
+  .sched-time {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f3d299;
+    align-self: center;
+  }
+  .sched-note {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: rgba(250, 248, 245, 0.72);
+  }
+  @media (max-width: 900px) {
+    .campaign-card {
+      grid-template-columns: 1fr;
+      padding: 22px 18px;
+    }
+  }
+</style>
