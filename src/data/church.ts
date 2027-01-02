@@ -7,6 +7,16 @@ export const CHURCH = {
   nomeCurto: 'IBPM Carvalho Ramos',
   nomeCompleto: 'Igreja Batista Pentecostal Mundial em Carvalho Ramos',
   lema: 'Uma igreja de coração ardente!',
+  lemaAnual2027: {
+    kicker: 'PALAVRA & LEMA DE 2027',
+    titulo: '2027 • Novos Começos — O Ano do Algo Novo',
+    versiculo: '“Eis que faço uma coisa nova, que está saindo à luz; porventura, não a percebeis?”',
+    referencia: 'Isaías 43:19',
+    paragrafo1:
+      'Todo novo começo é uma oportunidade de experimentar aquilo que Deus ainda pode fazer em nossa vida. O passado não pode determinar o nosso futuro, as derrotas não podem roubar a nossa esperança e as dificuldades não podem impedir o cumprimento dos propósitos de Deus.',
+    paragrafo2:
+      'Estamos iniciando um novo ano, e não sabemos tudo o que encontraremos pelo caminho, mas sabemos quem estará conosco durante toda a caminhada: JESUS!',
+  },
   cnpj: '30.039.267/0002-34',
   endereco: 'Rua Punta Del Este, 18 — Campo Grande (Carvalho Ramos)',
   cidadeUf: 'Rio de Janeiro — RJ • CEP 23078-415',

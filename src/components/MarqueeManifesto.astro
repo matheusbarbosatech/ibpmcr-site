@@ -1,5 +1,8 @@
 ---
+import { CHURCH } from '../data/church';
+
 const marqueeItems = [
+  '2027 • NOVOS COMEÇOS (IS 43:19)',
   'DOMINGO DE CELEBRAÇÃO',
   'QUARTA PROFÉTICA',
   'RCA NOS LARES',
@@ -30,6 +33,15 @@ const marqueeItems = [
     </p>
     <div class="manifesto-verse mono">
       “Não ardia o nosso coração dentro de nós, enquanto Ele nos falava pelo caminho e nos abria as Escrituras?” — Lucas 24:32
+    </div>
+
+    <div class="motto-2027" id="lema-2027">
+      <div class="motto-kicker mono">{CHURCH.lemaAnual2027.kicker}</div>
+      <h3 class="motto-title serif">{CHURCH.lemaAnual2027.titulo}</h3>
+      <p class="motto-quote serif">
+        {CHURCH.lemaAnual2027.versiculo} <span class="mono">— {CHURCH.lemaAnual2027.referencia}</span>
+      </p>
+      <p class="motto-body">{CHURCH.lemaAnual2027.paragrafo2}</p>
     </div>
   </div>
 </section>
@@ -97,5 +109,44 @@ const marqueeItems = [
     font-size: 12px;
     color: #bfb6aa;
     line-height: 1.6;
+  }
+  .motto-2027 {
+    margin-top: 36px;
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(169, 29, 29, 0.2) 0%, rgba(250, 248, 245, 0.04) 100%);
+    border: 1px solid rgba(231, 184, 106, 0.34);
+  }
+  .motto-kicker {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #e7b86a;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .motto-title {
+    font-size: clamp(24px, 3vw, 34px);
+    color: #faf8f5;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .motto-quote {
+    font-size: 20px;
+    font-style: italic;
+    color: #f7dfad;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .motto-quote .mono {
+    font-style: normal;
+    font-size: 11.5px;
+    color: rgba(250, 248, 245, 0.7);
+    margin-left: 6px;
+  }
+  .motto-body {
+    font-size: 14px;
+    color: rgba(250, 248, 245, 0.84);
+    line-height: 1.6;
+    max-width: 780px;
   }
 </style>

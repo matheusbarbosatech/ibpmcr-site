@@ -2,14 +2,15 @@
 import { APP_URL, CHURCH } from '../data/church';
 
 const inviteText =
-  '🔥 *8 Dias de Novos Começos — IBPM Carvalho Ramos*\n\n' +
+  '🔥 *2027 NOVOS COMEÇOS — 8 Dias de Clamor (IBPM Carvalho Ramos)*\n\n' +
+  '_"Eis que faço uma coisa nova, que está saindo à luz; porventura, não a percebeis?"_ — *Isaías 43:19*\n\n' +
   'De *03 a 10 de janeiro de 2027*: 8 dias seguidos de clamor, jejum e ministrações!\n\n' +
   '⏰ *Horários:*\n' +
   '• Domingos (03/01 e 10/01): *18h* (dia 10: Encerramento com Santa Ceia)\n' +
   '• Segunda a Sexta (04 a 08/01): *19h30*\n' +
   '• Sábado (09/01): *19h*\n\n' +
   '📍 Rua Punta Del Este, 18 — Campo Grande, RJ\n' +
-  'Venha com sua família viver o algo novo de Deus em 2027!\n' +
+  'Não sabemos tudo o que encontraremos pelo caminho, mas sabemos quem estará conosco durante toda a caminhada: *JESUS!*\n' +
   'https://ibpm-carvalho-ramos.vercel.app';
 
 const whatsappInviteHref = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
@@ -37,13 +38,21 @@ const whatsappInviteHref = `https://wa.me/?text=${encodeURIComponent(inviteText)
         </div>
 
         <h2 class="serif campaign-title">
-          8 Dias de <em>Novos Começos</em>
+          2027: <em>8 Dias de Novos Começos</em>
         </h2>
 
-        <p class="campaign-desc">
-          De <strong>03 a 10 de janeiro</strong>, viveremos <strong>8 cultos seguidos</strong> de clamor,
-          jejum e Palavra consagrando 2027 ao Senhor — com participação do <strong>Pr. Marcos Portelo</strong>,
-          <strong>Jean Caleu</strong> e pregadores convidados, encerrando no <strong>domingo dia 10 com a Santa Ceia do Senhor</strong>.
+        <blockquote class="campaign-verse">
+          <p class="serif">{CHURCH.lemaAnual2027.versiculo}</p>
+          <cite class="mono">— {CHURCH.lemaAnual2027.referencia}</cite>
+        </blockquote>
+
+        <p class="campaign-desc">{CHURCH.lemaAnual2027.paragrafo1}</p>
+        <p class="campaign-desc campaign-desc-strong">
+          Estamos iniciando um novo ano, e não sabemos tudo o que encontraremos pelo caminho, mas sabemos quem estará conosco durante toda a caminhada: <strong>JESUS!</strong>
+        </p>
+
+        <p class="campaign-meta">
+          De <strong>03 a 10 de janeiro</strong>: 8 cultos seguidos de clamor, jejum e ministrações com <strong>Pr. Marcos Portelo</strong>, <strong>Jean Caleu</strong> e convidados — encerrando no <strong>domingo dia 10 com a Santa Ceia do Senhor</strong>.
         </p>
 
         <div class="campaign-actions">
@@ -202,13 +211,47 @@ const whatsappInviteHref = `https://wa.me/?text=${encodeURIComponent(inviteText)
     color: #e7b86a;
     font-style: italic;
   }
-  .campaign-desc {
-    color: rgba(250, 248, 245, 0.84);
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin-bottom: 20px;
+  .campaign-verse {
+    border-left: 3px solid #e7b86a;
+    background: rgba(231, 184, 106, 0.08);
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    margin: 0 0 14px;
   }
-  .campaign-desc strong {
+  .campaign-verse p {
+    font-size: 19px;
+    line-height: 1.35;
+    font-style: italic;
+    color: #f7dfad;
+    margin: 0 0 4px;
+  }
+  .campaign-verse cite {
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(250, 248, 245, 0.72);
+    text-transform: uppercase;
+  }
+  .campaign-desc {
+    color: rgba(250, 248, 245, 0.86);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .campaign-desc-strong {
+    color: #faf8f5;
+    margin-bottom: 12px;
+  }
+  .campaign-meta {
+    color: rgba(250, 248, 245, 0.76);
+    font-size: 13px;
+    line-height: 1.55;
+    padding-top: 10px;
+    border-top: 1px solid rgba(250, 248, 245, 0.1);
+    margin-bottom: 18px;
+  }
+  .campaign-desc strong,
+  .campaign-meta strong {
     color: #fff;
   }
   .campaign-actions {
